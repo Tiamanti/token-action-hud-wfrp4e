@@ -51,33 +51,3 @@ jobs:
           artifacts: './dist/module.json, ./dist/module.zip'
           tag: ${{ github.ref }}
 
-      - name: Get Module ID
-        id: moduleID
-        uses: notiz-dev/github-action-json-property@release
-        with:
-          path: './dist/module.json'
-          prop_path: 'id'
-
-      - name: Get mininum
-        id: minimum
-        uses: notiz-dev/github-action-json-property@release
-        with:
-          path: './dist/module.json'
-          prop_path: 'compatibility.minimum'
-
-      - name: Get verified
-        id: verified
-        uses: notiz-dev/github-action-json-property@release
-        with:
-          path: './dist/module.json'
-          prop_path: 'compatibility.verified'
-
-      - name: Foundry Release API
-        uses: fjogeleit/http-request-action@v1
-        with:
-          url: 'https://api.foundryvtt.com/_api/packages/release_version'
-          method: 'POST'
-          customHeaders: '{"Content-Type": "application/json", "Authorization" : "${{ secrets.FOUNDRY_KEY }}"}'
-          data: '{"dry_run": false, "id": "${{steps.moduleID.outputs.prop}}", "release": {"version":  "${{steps.get_version.outputs.version-without-v}}", "manifest": "https://github.com/${{github.repository}}/releases/download/${{steps.get_version.outputs.version}}/module.json", "notes": "https://github.com/${{github.repository}}/blob/${{steps.get_version.outputs.version}}/CHANGELOG.md", "compatibility" : {"minimum": "${{steps.minimum.outputs.prop}}", "verified": "${{steps.verified.outputs.prop}}"}}}'
-          preventFailureOnNoResponse: true
-
