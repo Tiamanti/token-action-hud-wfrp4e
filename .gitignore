@@ -6,3 +6,6 @@ dist/languages/untranslated.json
 changelog.html
 foundry.js
 foundry-path.js
+.env
+.foundry-test/
+test-results/
