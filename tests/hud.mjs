@@ -52,3 +52,14 @@ export const actionNames = groupId => actions(groupId).map(text)
 const actions = groupId => [...group(groupId)?.querySelectorAll('[data-part="actionButton"]') ?? []]
 
 const text = button => button.querySelector(".tah-button-text").textContent.trim()
+
+/** Do something while a modifier key is held, e.g. "Control" or "Alt". */
+export async function holding(key, user, callback) {
+    await user.keyboard(`{${key}>}`)
+    try {
+        return await callback()
+    } finally {
+        await user.keyboard(`{/${key}}`)
+        game.keyboard.downKeys.clear()
+    }
+}

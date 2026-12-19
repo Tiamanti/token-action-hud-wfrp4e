@@ -16,8 +16,13 @@ export default defineWorld(import.meta.url, {
     ],
     users: ["Player"],
     actors: [
-        character("Hero", { owner: "Player", characteristics: { ws: 40 }, skills: { Perception: 45 }, items: ["Hand Weapon"] }),
+        character("Hero", { owner: "Player", characteristics: { ws: 40 }, skills: { Perception: 45, "Melee (Basic)": 50 }, items: ["Hand Weapon", "Dagger"] }),
         character("Porter", { items: ["Backpack", "Pouch", "Rope, 10 yards"] }),
+        character("Wizard", {
+            characteristics: { int: 40, wp: 40 },
+            skills: { "Language (Magick)": 60, "Channelling (Aqshy)": 50 },
+            items: ["Dart", "Cauterise", "Bolt"],
+        }),
         npc("Bandit"),
     ],
 })
