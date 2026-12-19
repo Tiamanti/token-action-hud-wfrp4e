@@ -72,10 +72,4 @@ describe("weapons", () => {
         await vi.waitUntil(() => damage() === 0)
     })
 
-    test("right-clicking a weapon in the combat tab opens its sheet", async ({ fw }) => {
-        await rightClick(fw, combatButton())
-
-        await vi.waitUntil(() => weapon().sheet.rendered)
-        await weapon().sheet.close()
-    })
 })

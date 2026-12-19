@@ -24,6 +24,11 @@ export default defineWorld(import.meta.url, {
             skills: { "Language (Magick)": 60, "Channelling (Aqshy)": 50 },
             items: ["Dart", "Cauterise", "Bolt"],
         }),
+        character("Archer", {
+            characteristics: { ws: 40, bs: 40 },
+            skills: { "Ranged (Crossbow)": 50, "Ranged (Engineering)": 50 },
+            items: ["Crossbow", "Repeater Pistol", "Bullet and Powder", "Dagger"],
+        }),
         npc("Bandit"),
     ],
 })

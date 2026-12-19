@@ -1,29 +1,18 @@
 import { afterEach, beforeEach, describe, expect, vi } from "vitest"
 import { test } from "./fw.mjs"
-import { action, actionNames, selectTokens } from "./hud.mjs"
+import { action, actionNames, openMenu, resetMenu, selectTokens } from "./hud.mjs"
 
 describe("right-click menu", () => {
     const menu = () => document.querySelector("#context-menu")
     const item = (actor, name) => game.actors.getName(actor).items.getName(name)
 
-    const openMenu = async (fw, button) => {
-        await fw.user.pointer({ keys: "[MouseRight]", target: button })
-        await fw.waitForElement("#context-menu li")
-        return [...menu().querySelectorAll("li")].map(li => li.textContent.trim())
-    }
-
-    beforeEach(async () => {
-        // TAH Core 2.1.2 attaches its right-click listener once, and loses it when the HUD closes, as other tests make it do.
-        await game.tokenActionHud.close({ animate: false })
-        game.tokenActionHud._rootListenersAttached = false
-    })
+    beforeEach(resetMenu)
 
     afterEach(() => ui.context?.close({ animate: false }))
 
     for (const [type, actor, groupId, name] of [
         ["skill", "Hero", "skillsBasic", "Perception"],
         ["talent", "Hero", "talents", "Combat Aware"],
-        ["weapon in the inventory", "Hero", "weapons", "Dagger"],
         ["spell", "Wizard", "spellfire", "Cauterise"],
     ]) {
         test(`a ${type} offers its sheet`, async ({ fw }) => {

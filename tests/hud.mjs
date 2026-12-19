@@ -53,6 +53,21 @@ const actions = groupId => [...group(groupId)?.querySelectorAll('[data-part="act
 
 const text = button => button.querySelector(".tah-button-text").textContent.trim()
 
+/** Right-click an action and return the labels of the menu that opens. */
+export async function openMenu(fw, button) {
+    await fw.user.pointer({ keys: "[MouseRight]", target: button })
+    await fw.waitForElement("#context-menu li")
+    return menuEntries().map(text => text.textContent.trim())
+}
+
+export const menuEntries = () => [...document.querySelectorAll("#context-menu li")]
+
+/** TAH Core 2.1.2 attaches its right-click listener once, and loses it when the HUD closes, as other tests make it do. */
+export async function resetMenu() {
+    await game.tokenActionHud.close({ animate: false })
+    game.tokenActionHud._rootListenersAttached = false
+}
+
 /** Do something while a modifier key is held, e.g. "Control" or "Alt". */
 export async function holding(key, user, callback) {
     await user.keyboard(`{${key}>}`)
