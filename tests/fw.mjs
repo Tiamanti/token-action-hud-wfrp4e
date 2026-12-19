@@ -14,5 +14,10 @@ export const test = (name, fn) => vitestTest(name, async ({ task }) => {
         const path = await fw.screenshot(join(import.meta.dirname, "../test-results", `${task.name.replace(/[^\w-]+/g, "-")}.html`))
         error.message += `\nPage HTML at failure: ${path}`
         throw error
+    } finally {
+        // A dialog left open by a failure would receive the next test's clicks.
+        for (const dialog of document.querySelectorAll(".roll-dialog-v2, .application.dialog")) {
+            await foundry.applications.instances.get(dialog.id)?.close()
+        }
     }
 })
