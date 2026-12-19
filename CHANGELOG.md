@@ -1,12 +1,18 @@
 # Changelog
 
 ## Unreleased
+* Group Advantage: the Trick test is no longer titled Batter, Additional Effort only accepts whole numbers, and effects show their icon again
+* Fixed petty spells and spells without a lore being listed under their own lore in wfrp4e 10
+* Fixed the HUD not rendering on Foundry v14 for actors carrying a container: the container icon had an unclosed `class` attribute, and v14 requires each application part to render a single root element
+
+## v3.3.0
 * Migrated all actions from the deprecated `encodedValue` API to `onClick` closures (TAH Core 2.x)
 * Fixed System Effects group — actions were not being added to the group due to an empty group reference
 * Right-clicking actions now opens a context menu (TAH Core 2.1); "Open Item Sheet" and "Open Parent Item Sheet" entries available for relevant action types
 * Emptied RollHandler — all action logic now lives in ActionHandler `onClick` closures
 * Refactored ActionHandler, RollHandler, and SystemManager to factory functions
 * Talent and Spell actions now show the item description in their tooltip on hover
+* Added German localization (thanks to isegal2001-lol for providing translation)
 
 ## v3.2.1
 * Restored bypassing Test Dialog by holding ALT
