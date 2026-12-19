@@ -11,12 +11,13 @@ export default defineWorld(import.meta.url, {
         "wfrp4e-core@8.0.2",
         "socketlib@v1.1.4",
         "token-action-hud-core@2.1.2",
+        "wfrp4e-up-in-arms@7.2.0",
         // dist/ holds the sources and is what gets released, so it needs no build.
         { id: "token-action-hud-wfrp4e", path: "../dist" },
     ],
     users: ["Player"],
     actors: [
-        character("Hero", { owner: "Player", characteristics: { ws: 40 }, skills: { Perception: 45, "Melee (Basic)": 50 }, items: ["Hand Weapon", "Dagger"] }),
+        character("Hero", { owner: "Player", characteristics: { ws: 40 }, skills: { Perception: 45, "Melee (Basic)": 50 }, items: ["Hand Weapon", "Dagger", "Combat Aware"] }),
         character("Porter", { items: ["Backpack", "Pouch", "Rope, 10 yards"] }),
         character("Wizard", {
             characteristics: { int: 40, wp: 40 },

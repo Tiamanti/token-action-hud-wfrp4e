@@ -4,7 +4,7 @@ The tests run against a real Foundry server and client on a simulated DOM, using
 
 - Node.js 24.15+
 - A local Foundry installation, or its API key (see `.env.example`)
-- A Foundry licence whose account owns the WFRP4e Core Rulebook
+- A Foundry licence whose account owns the WFRP4e Core Rulebook and Up in Arms
 
 ```bash
 npm install
