@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v3.4.0
 * Added support for vehicles: weapons, crew roles, crew tests, extended tests, Toughness, morale, Manann's Mood, traits, modifications, cargo and conditions. Weapons and extended tests ask which passenger makes the test
 * Clicking an unloaded weapon now always rolls its reload test, where the first click sometimes only created it
 * Right-clicking a weapon, armour or grimoire now lets you equip and unequip it, and choose the hand a weapon is held in
