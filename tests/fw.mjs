@@ -16,7 +16,7 @@ export const test = (name, fn) => vitestTest(name, async ({ task }) => {
         throw error
     } finally {
         // A dialog left open by a failure would receive the next test's clicks.
-        for (const dialog of document.querySelectorAll(".roll-dialog-v2, .application.dialog")) {
+        for (const dialog of document.querySelectorAll(".roll-dialog-v2, .value-dialog, .application.dialog")) {
             await foundry.applications.instances.get(dialog.id)?.close()
         }
     }
