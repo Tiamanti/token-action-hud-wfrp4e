@@ -137,7 +137,8 @@ describe("weapon menu", () => {
         try {
             await choose(fw, "Crossbow", "Reload")
             expect(error).toHaveBeenCalledWith("ErrorNoAmmo", { localize: true })
-            expect(reloadTest()).toBeUndefined()
+            expect(document.querySelector(".roll-dialog-v2")).toBeNull()
+            expect(game.messages.size).toBe(0)
         } finally {
             vi.restoreAllMocks()
         }
